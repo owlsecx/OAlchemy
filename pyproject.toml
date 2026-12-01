@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oalchemy"
-version = "1.2.0"
+version = "1.2.1"
 description = "Data processor - identify unknown data, then hash, encode, analyze, transform and convert it"
 readme = "README.md"
 requires-python = ">=3.8"

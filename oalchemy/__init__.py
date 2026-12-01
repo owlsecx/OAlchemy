@@ -5,7 +5,7 @@
 #
 #   Author  : khaled.s.haddad
 #   Website : owlsec.org
-#   Version : 1.2.0  — Professional Edition
+#   Version : 1.2.1  — Professional Edition
 #   License : GPL-3.0
 #   Python  : 3.8+
 #
@@ -46,8 +46,16 @@
 #   ─────────────────────────────────────────────────────────
 #   [NEW]  Reveal: identify unknown input and unwrap one layer
 #          (JSON, JWT, URL, hex, Base64, Morse, binary, escapes)
+#
+#   Changelog v1.2.1
+#   ─────────────────────────────────────────────────────────
+#   [FIX]  CLI: flags with no input on a terminal show help
+#          instead of crashing
+#   [FIX]  CLI: --hmac with --hash sha256 computes HMAC-SHA256
+#   [FIX]  CLI: invalid --regex pattern prints a clean error
+#   [FIX]  CLI: non-integer --caesar shift prints a clean error
 # ============================================================
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 __author__  = "khaled.s.haddad"
 __website__ = "owlsec.org"

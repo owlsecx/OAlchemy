@@ -9,11 +9,11 @@ Reveal · Hash · Encode · Analyze · Transform · Cipher · Regex · Diff · F
   <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Version-1.2.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.2.1-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OAlchemy/releases/tag/v1.2.0"><b>⬇️ Download v1.2.0</b></a> ·
+  <a href="https://github.com/owlsecx/OAlchemy/releases/tag/v1.2.1"><b>⬇️ Download v1.2.1</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -97,7 +97,7 @@ doesn't send my data anywhere. That is OAlchemy.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OAlchemy` from the
-[v1.2.0 release](https://github.com/owlsecx/OAlchemy/releases/tag/v1.2.0):
+[v1.2.1 release](https://github.com/owlsecx/OAlchemy/releases/tag/v1.2.1):
 
 ```bash
 chmod +x OAlchemy
@@ -125,6 +125,7 @@ OAlchemy --reveal --file unknown.txt
 echo 'hello' | OAlchemy --hash sha256
 OAlchemy --hash sha256 --file /etc/hostname
 OAlchemy "hello" --hash all
+OAlchemy "hello" --hash sha256 --hmac 6b6579   # HMAC-SHA256, key in hex
 OAlchemy "hello" --encode b64
 echo 'aGVsbG8=' | OAlchemy --decode b64
 OAlchemy --entropy --file data.bin
