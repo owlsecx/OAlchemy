@@ -102,6 +102,8 @@ Examples:
         else:
             try:
                 key_b = bytes.fromhex(args.hmac) if args.hmac else b""
+                if args.hmac and algo == "sha256":
+                    algo = "_hmac256"
                 h = _hash_single(algo, data or b"", key_b)
                 print(h)
             except Exception as e:
