@@ -84,7 +84,7 @@ Examples:
         data = sys.stdin.buffer.read()
         text = data.decode("utf-8", errors="replace")
 
-    if data is None and not (args.base or args.version):
+    if data is None and not args.base:
         parser.print_help()
         sys.exit(0)
 
@@ -155,7 +155,10 @@ Examples:
         print(f"{ent:.6f}")
 
     elif args.caesar:
-        shift = int(args.caesar) % 26
+        try:
+            shift = int(args.caesar) % 26
+        except ValueError:
+            print(f"[ERROR] Caesar shift must be an integer: {args.caesar}", file=sys.stderr); sys.exit(1)
         out = []
         for c in (text or ""):
             if c.isalpha():
@@ -173,7 +176,10 @@ Examples:
         print(_xor_bytes(data or b"", key_b).hex())
 
     elif args.regex:
-        pat = re.compile(args.regex)
+        try:
+            pat = re.compile(args.regex)
+        except re.error as e:
+            print(f"[ERROR] Invalid regex: {e}", file=sys.stderr); sys.exit(1)
         if args.replace is not None:
             print(pat.sub(args.replace, text or ""))
         else:
