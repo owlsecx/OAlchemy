@@ -5,11 +5,11 @@
 #
 #   Author  : khaled.s.haddad
 #   Website : owlsec.org
-#   Version : 1.2.1  — Professional Edition
+#   Version : 1.0  — Professional Edition
 #   License : GPL-3.0
 #   Python  : 3.8+
 #
-#   Changelog v1.1.0
+#   Changelog
 #   ─────────────────────────────────────────────────────────
 #   [FIX]  All imports moved to top-level (base64, secrets,
 #          threading, getpass, subprocess, traceback, re)
@@ -34,21 +34,15 @@
 #          with overwrite confirmation and file-size report
 #   [NEW]  _strip_ansi() helper for visible-length calculations
 #
-#   Changelog v1.1.1
-#   ─────────────────────────────────────────────────────────
 #   [FIX]  Morse period and comma use ITU codes
 #   [FIX]  Shannon entropy of a repeated byte is 0, not -0
 #   [FIX]  Leet wordlist stops at the entry cap
 #   [FIX]  Cipher mode 8 is labelled Base64, not steganography
 #   [FIX]  Desktop launcher no longer asks for root
 #
-#   Changelog v1.2.0
-#   ─────────────────────────────────────────────────────────
 #   [NEW]  Reveal: identify unknown input and unwrap one layer
 #          (JSON, JWT, URL, hex, Base64, Morse, binary, escapes)
 #
-#   Changelog v1.2.1
-#   ─────────────────────────────────────────────────────────
 #   [FIX]  CLI: flags with no input on a terminal show help
 #          instead of crashing
 #   [FIX]  CLI: --hmac with --hash sha256 computes HMAC-SHA256
@@ -56,6 +50,6 @@
 #   [FIX]  CLI: non-integer --caesar shift prints a clean error
 # ============================================================
 
-__version__ = "1.2.1"
+__version__ = "1.0"
 __author__  = "khaled.s.haddad"
 __website__ = "owlsec.org"
