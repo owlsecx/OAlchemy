@@ -15,6 +15,7 @@ HISTORY_FILE = Path.home() / ".oalchemy_history.json"
 
 _DEFAULT_CONFIG: Dict[str, Any] = {
     "theme":           "default",
+    "save_previews":  False,  # Opt in only for non-sensitive data.
     "max_history":     500,
     "truncate_output": 3000,
     "save_dir":        str(Path.home() / "Documents"),
@@ -48,13 +49,14 @@ def log_result(operation: str, inp: str, out: str, meta: Optional[Dict] = None) 
                 history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
             except Exception:
                 history = []
+        previews = CONFIG.get("save_previews") is True
         entry: Dict[str, Any] = {
             "timestamp": stamp(CONFIG.get("utc_timestamps", False)),
             "operation": operation,
-            "input_preview":  str(inp)[:120],
-            "output_preview": str(out)[:120],
+            "input_preview":  str(inp)[:120] if previews else "[REDACTED]",
+            "output_preview": str(out)[:120] if previews else "[REDACTED]",
         }
-        if meta:
+        if previews and meta:
             entry.update(meta)
         history.append(entry)
         limit = int(CONFIG.get("max_history", 500))
