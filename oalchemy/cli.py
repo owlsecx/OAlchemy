@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from .interrupt import single_interrupt
 import argparse
 import base64 as _b64
+import hmac as _hmac
 import json
 import re
 import sys
@@ -9,7 +11,8 @@ import urllib.parse
 from pathlib import Path
 from typing import Optional
 
-from . import __version__, ui
+from . import ui
+from .identity import __version__
 from .ui import C, color
 from .util import shannon_entropy
 from .hashing import _HASH_ALGOS, _hash_single
@@ -44,7 +47,7 @@ Examples:
     parser.add_argument("input", nargs="?", help="Input text (or use stdin / --file)")
     parser.add_argument("--file",    "-f", metavar="PATH",  help="Read input from file")
     parser.add_argument("--hash",          metavar="ALGO",  help="Hash algorithm (md5/sha1/sha256/sha512/all)")
-    parser.add_argument("--hmac",          metavar="KEY",   help="HMAC key (used with --hash sha256)")
+    parser.add_argument("--hmac",          metavar="KEY",   help="HMAC with --hash; the key is text, hex:6b6579 gives its bytes")
     parser.add_argument("--encode",        metavar="FMT",   help="Encode: b64/b32/b85/hex/url/bin/rot13/morse")
     parser.add_argument("--decode",        metavar="FMT",   help="Decode: b64/b32/b85/hex/url/bin/morse")
     parser.add_argument("--caesar",        metavar="N",     help="Caesar cipher shift (use negative to decrypt)")
@@ -91,6 +94,8 @@ Examples:
     # Dispatch
     if args.hash:
         algo = args.hash.lower().replace("-","_")
+        if algo == "all" and args.hmac is not None:
+            print("[ERROR] --hmac needs one algorithm, not all", file=sys.stderr); sys.exit(1)
         if algo == "all":
             for name_, aid_ in _HASH_ALGOS.values():
                 if aid_.startswith("_"): continue
@@ -101,10 +106,11 @@ Examples:
                     pass
         else:
             try:
-                key_b = bytes.fromhex(args.hmac) if args.hmac else b""
-                if args.hmac and algo == "sha256":
-                    algo = "_hmac256"
-                h = _hash_single(algo, data or b"", key_b)
+                if args.hmac is not None:
+                    key_b = bytes.fromhex(args.hmac[4:]) if args.hmac.startswith("hex:") else args.hmac.encode()
+                    h = _hmac.new(key_b, data or b"", algo).hexdigest()
+                else:
+                    h = _hash_single(algo, data or b"")
                 print(h)
             except Exception as e:
                 print(f"[ERROR] {e}", file=sys.stderr); sys.exit(1)
@@ -115,11 +121,11 @@ Examples:
         result_s = ""
         try:
             if "b64" in fmt or "base64" in fmt:
-                result_s = _b64.b64encode(data or b"").decode() if enc else _b64.b64decode((text or "").strip()).decode("utf-8", errors="replace")
+                result_s = _b64.b64encode(data or b"").decode() if enc else _b64.b64decode("".join((text or "").split()), validate=True).decode("utf-8", errors="replace")
             elif "b32" in fmt:
-                result_s = _b64.b32encode(data or b"").decode() if enc else _b64.b32decode((text or "").strip().upper()).decode()
+                result_s = _b64.b32encode(data or b"").decode() if enc else _b64.b32decode("".join((text or "").split()).upper()).decode("utf-8", errors="replace")
             elif "b85" in fmt:
-                result_s = _b64.b85encode(data or b"").decode() if enc else _b64.b85decode((text or "").strip()).decode()
+                result_s = _b64.b85encode(data or b"").decode() if enc else _b64.b85decode((text or "").strip()).decode("utf-8", errors="replace")
             elif "hex" in fmt:
                 result_s = (data or b"").hex() if enc else bytes.fromhex((text or "").strip()).decode("utf-8","replace")
             elif "url" in fmt:
@@ -133,6 +139,9 @@ Examples:
                     "NOPQRSTUVWXYZABCDEFGHIJKLMnopqrstuvwxyzabcdefghijklm"))
             elif "morse" in fmt:
                 if enc:
+                    unknown = sorted({c for c in (text or "") if not c.isspace() and c.upper() not in _MORSE})
+                    if unknown:
+                        raise ValueError("no Morse code for: " + " ".join(unknown))
                     result_s = " / ".join(
                         " ".join(_MORSE.get(c.upper(), "?") for c in w)
                         for w in (text or "").split()
@@ -163,7 +172,7 @@ Examples:
             print(f"[ERROR] Caesar shift must be an integer: {args.caesar}", file=sys.stderr); sys.exit(1)
         out = []
         for c in (text or ""):
-            if c.isalpha():
+            if c.isascii() and c.isalpha():
                 b = ord("A") if c.isupper() else ord("a")
                 out.append(chr((ord(c) - b + shift) % 26 + b))
             else:
@@ -238,13 +247,14 @@ Examples:
 # ═══════════════════════════════════════════════════════════════
 
 def main() -> None:
+    single_interrupt()
     # Detect CLI mode: any flags other than just a script name
     if len(sys.argv) > 1:
         cli_main()
     else:
         try:
             main_menu()
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print(color("\n\n  [!] Interrupted. Goodbye!\n", C.YELLOW))
             sys.exit(0)
         except Exception as e:

@@ -4,7 +4,7 @@ import sys
 import time
 from typing import Any, Dict, List, Tuple
 
-from . import __website__
+from .identity import __website__
 from .ui import C, banner, clear, color, err, pause, terminal_width, warn
 from .history import show_history
 from .hashing import module_hash

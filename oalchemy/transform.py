@@ -52,7 +52,7 @@ def _vigenere(text: str, key: str, decrypt: bool = False) -> str:
     out = []
     ki = 0
     for c in text:
-        if c.isalpha():
+        if c.isascii() and c.isalpha():
             b = ord("A") if c.isupper() else ord("a")
             k = ord(key[ki % len(key)]) - ord("A")
             shift = -k if decrypt else k
@@ -150,7 +150,7 @@ def module_transform() -> None:
             def caesar(s: str, n: int) -> str:
                 out = []
                 for c in s:
-                    if c.isalpha():
+                    if c.isascii() and c.isalpha():
                         b = ord("A") if c.isupper() else ord("a")
                         out.append(chr((ord(c) - b + n) % 26 + b))
                     else:

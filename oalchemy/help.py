@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from . import __author__, __version__, __website__
+from .identity import __author__, __version__, __website__
 from .ui import C, _strip_ansi, color, terminal_width
 from .config import CONFIG_FILE, HISTORY_FILE
 

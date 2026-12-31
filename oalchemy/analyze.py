@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from typing import Optional
 
-from . import __author__, __website__
+from .identity import __author__, __website__
 from .ui import C, color, print_header, section, stamp, table
 from .config import log_result
 from .util import crc32, entropy_bar, shannon_entropy

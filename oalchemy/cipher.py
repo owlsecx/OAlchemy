@@ -33,7 +33,7 @@ def _bacon_encode(text: str) -> str:
              for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")}
     out = []
     for c in text.upper():
-        if c.isalpha():
+        if c.isascii() and c.isalpha():
             out.append(bacon[c])
         else:
             out.append(c)
@@ -120,7 +120,7 @@ def module_cipher() -> None:
             def _caesar_enc(s: str, n: int) -> str:
                 out = []
                 for c in s:
-                    if c.isalpha():
+                    if c.isascii() and c.isalpha():
                         b = ord("A") if c.isupper() else ord("a")
                         out.append(chr((ord(c) - b + n) % 26 + b))
                     else:
@@ -139,7 +139,7 @@ def module_cipher() -> None:
                 n = (26 - n) % 26
             result_str = "".join(
                 chr((ord(c) - (ord("A") if c.isupper() else ord("a")) + n) % 26 +
-                    (ord("A") if c.isupper() else ord("a"))) if c.isalpha() else c
+                    (ord("A") if c.isupper() else ord("a"))) if c.isascii() and c.isalpha() else c
                 for c in text
             )
         elif ch == "5":
